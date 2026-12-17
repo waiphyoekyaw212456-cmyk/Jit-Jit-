@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ချစ်လား မချစ်ဘူးလား? 💖</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6e9;
+            font-family: 'Myanmar Text', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 90%;
+        }
+
+        img {
+            width: 220px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.2);
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Myanmar Text', sans-serif;
+            font-weight: bold;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            font-size: 1.2rem;
+            padding: 15px 30px;
+        }
+
+        #yesBtn:hover {
+            background-color: #e63956;
+            transform: scale(1.05);
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            font-size: 1.2rem;
+            padding: 15px 30px;
+        }
+
+        #successMessage {
+            display: none;
+        }
+
+        #successMessage h1 {
+            color: #ff2a55;
+            font-size: 2.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="questionBox">
+        <img id="cuteGif" src="https://media.tenor.com/K_g1r-f7p_QAAAAi/peach-goma-cute.gif" alt="Cute Gif">
+        <h1 id="questionText">ကိုယ့်ကို ချစ်လားဟင်? 🥺💖</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn">ချစ်တယ် ❤️</button>
+            <button id="noBtn">မချစ်ဘူး 💔</button>
+        </div>
+    </div>
+
+    <div class="container" id="successMessage">
+        <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Love Gif">
+        <h1>Yayyy! ချစ်တယ်ပြောမယ်မှန်း သိနေပါတယ်ကွာ! 😘❤️</h1>
+        <p style="color: #d6336c; font-size: 1.2rem;">အများကြီး ချစ်တယ်နော် 🥰✨</p>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionBox = document.getElementById('questionBox');
+        const successMessage = document.getElementById('successMessage');
+
+        let yesScale = 1;
+        let noScale = 1;
+        let noClickCount = 0;
+
+        const noTexts = [
+            "သေချာလို့လား? 🥺",
+            "ထပ်စဉ်းစားပါဦးနော် 😭",
+            "တကယ်ကြီးလား... 💔",
+            "နှိပ်ရတာ မပင်ပန်းဘူးလား 😢",
+            "ချစ်တယ်ပဲ နှိပ်လိုက်ပါတော့ကွာ 🥺",
+            "မရဘူး ချစ်တယ်ပဲ ရွေး! 😤",
+            "နောက်ဆုံးအခွင့်အရေးနော် 🥹"
+        ];
+
+        noBtn.addEventListener('click', () => {
+            // ချစ်တယ် ခလုတ်ကို ကြီးလာစေမယ်
+            yesScale += 0.35;
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // မချစ်ဘူး ခလုတ်ကို သေးသွားစေမယ်
+            noScale -= 0.15;
+            if (noScale <= 0.1) {
+                noBtn.style.display = 'none'; // အရမ်းသေးသွားရင် ဖျောက်လိုက်မယ်
+            } else {
+                noBtn.style.transform = `scale(${noScale})`;
+            }
+
+            // စာသားလေးတွေ ပြောင်းပေးမယ်
+            if (noClickCount < noTexts.length) {
+                noBtn.innerText = noTexts[noClickCount];
+            } else {
+                noBtn.innerText = "ချစ်တယ်ပဲ နှိပ်တော့! 😭";
+            }
+            noClickCount++;
+        });
+
+        yesBtn.addEventListener('click', () => {
+            questionBox.style.display = 'none';
+            successMessage.style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
